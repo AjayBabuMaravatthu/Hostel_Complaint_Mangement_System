@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare | Hostel Complaint Management System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-3 sm:h-16 gap-3 sm:gap-0">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                    <div class="flex items-center gap-2.5">
+                        <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-200">
+                            <i data-lucide="building-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-lg font-bold tracking-tight text-slate-900">Hostel<span class="text-indigo-600">Care</span></span>
+                            <span class="hidden md:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Campus Portal</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Source Code Button -->
+                    <button onclick="openSourceModal()" class="sm:hidden inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+                        <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                        Code
+                    </button>
+                </div>
+
+                <!-- Role Switcher Tabs & Actions -->
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                    <!-- Role Switcher Pill -->
+                    <div class="bg-slate-100 p-1 rounded-xl border border-slate-200 flex items-center w-full sm:w-auto">
+                        <button id="btn-role-student" onclick="switchRole('student')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-indigo-600 shadow-sm">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span>Student Portal</span>
+                        </button>
+                        <button id="btn-role-warden" onclick="switchRole('warden')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span>Warden / Admin</span>
+                        </button>
+                    </div>
+
+                    <!-- Desktop View Source Code Button -->
+                    <button onclick="openSourceModal()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl shadow-sm transition-all">
+                        <i data-lucide="code-2" class="w-4 h-4 text-indigo-600"></i>
+                        <span>Source Code</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================== -->
+        <!-- VIEW 1: STUDENT PORTAL                     -->
+        <!-- ========================================== -->
+        <section id="view-student" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/15 text-indigo-100 backdrop-blur-sm mb-3">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        24/7 Hostel Maintenance Desk
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Report & Track Hostel Issues</h1>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Facing an electrical fault, Wi-Fi outage, plumbing leak, or mess concern? Log a ticket below and monitor real-time resolution updates from the hostel administration.
+                    </p>
+                </div>
+                <!-- Decorative background shapes -->
+                <div class="hidden md:block absolute right-8 -bottom-10 opacity-10">
+                    <i data-lucide="wrench" class="w-56 h-56"></i>
+                </div>
+            </div>
+
+            <!-- Grid Layout: Left = Submit Form, Right = Student Complaint Tracker -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Column: Lodge Complaint Form (5 cols) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                                <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900">Lodge New Complaint</h2>
+                                <p class="text-xs text-slate-500">Fill in room details accurately for fast dispatch</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="complaint-form" onsubmit="handleComplaintSubmit(event)" class="space-y-4">
+                        <!-- Student Name & Roll Number -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="studentName" class="block text-xs font-semibold text-slate-700 mb-1">Student Name *</label>
+                                <input type="text" id="studentName" required placeholder="e.g., Aarav Sharma"
+                                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                            </div>
+                            <div>
+                                <label for="rollNumber" class="block text-xs font-semibold text-slate-700 mb-1">Roll / ID Number *</label>
+                                <input type="text" id="rollNumber" required placeholder="e.g., 23CS1042"
+                                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Hostel Block & Room Number -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="hostelBlock" class="block text-xs font-semibold text-slate-700 mb-1">Hostel Block *</label>
+                                <select id="hostelBlock" required
+                                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                                    <option value="Block A">Block A (Boys)</option>
+                                    <option value="Block B">Block B (Boys)</option>
+                                    <option value="Block C">Block C (Girls)</option>
+                                    <option value="Block D">Block D (PG / International)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="roomNumber" class="block text-xs font-semibold text-slate-700 mb-1">Room / Area Number *</label>
+                                <input type="text" id="roomNumber" required placeholder="e.g., 204 or Common Hall"
+                                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Category & Priority -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="category" class="block text-xs font-semibold text-slate-700 mb-1">Issue Category *</label>
+                                <select id="category" required
+                                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                                    <option value="Electrical">Electrical</option>
+                                    <option value="Plumbing">Plumbing</option>
+                                    <option value="Wi-Fi/Internet">Wi-Fi / Internet</option>
+                                    <option value="Mess/Food">Mess / Food</option>
+                                    <option value="Housekeeping">Housekeeping</option>
+                                    <option value="Furniture">Furniture</option>
+                                    <option value="Security">Security</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="priority" class="block text-xs font-semibold text-slate-700 mb-1">Urgency Priority *</label>
+                                <select id="priority" required
+                                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                                    <option value="Low">Low (Routine)</option>
+                                    <option value="Medium" selected>Medium (Standard)</option>
+                                    <option value="High">High (Needs Quick Fix)</option>
+                                    <option value="Urgent">Urgent (Emergency)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label for="description" class="block text-xs font-semibold text-slate-700 mb-1">Issue Description *</label>
+                            <textarea id="description" rows="3" required placeholder="Describe the problem clearly (e.g., Ceiling fan regulator sparking or bathroom tap leaking continuously)..."
+                                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit"
+                            class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm rounded-xl shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Submit Complaint Ticket</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Track Complaints Feed (7 cols) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900">Recent & Tracked Complaints</h2>
+                                <p class="text-xs text-slate-500">Live status of submitted hostel maintenance tickets</p>
+                            </div>
+                            <span id="student-ticket-count" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 self-start sm:self-auto">
+                                0 Tickets
+                            </span>
+                        </div>
+
+                        <!-- Student Filter Bar -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+                            <div class="relative">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="student-search" oninput="renderComplaints()" placeholder="Search ID, room, issue..."
+                                    class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                            </div>
+                            <select id="student-filter-status" onchange="renderComplaints()"
+                                class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                                <option value="All">Status: All</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                            <select id="student-filter-category" onchange="renderComplaints()"
+                                class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                                <option value="All">Category: All</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Wi-Fi/Internet">Wi-Fi / Internet</option>
+                                <option value="Mess/Food">Mess / Food</option>
+                                <option value="Housekeeping">Housekeeping</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Security">Security</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Student Complaints List -->
+                    <div id="student-complaints-list" class="space-y-3.5">
+                        <!-- Dynamically populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: WARDEN / ADMIN PORTAL              -->
+        <!-- ========================================== -->
+        <section id="view-warden" class="hidden space-y-6">
+            <!-- Admin Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 uppercase tracking-wider">Admin Access</span>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Warden Control Center</h1>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-1">Monitor hostel analytics, assign maintenance technicians, and update ticket statuses.</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="resetDemoData()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Reset Demo Data</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analytics KPI Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Total Complaints -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Tickets</p>
+                        <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <!-- Pending -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending</p>
+                        <p id="stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <!-- In Progress -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">In Progress</p>
+                        <p id="stat-progress" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">0</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <i data-lucide="loader" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <!-- Resolved -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Resolved</p>
+                        <p id="stat-resolved" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warden Search & Filter Toolbar -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="warden-search" oninput="renderComplaints()" placeholder="Search student, roll no, room, ID..."
+                            class="w-full pl-10 pr-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                    </div>
+                    <select id="warden-filter-status" onchange="renderComplaints()"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                        <option value="All">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                    <select id="warden-filter-category" onchange="renderComplaints()"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                        <option value="All">All Categories</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Wi-Fi/Internet">Wi-Fi / Internet</option>
+                        <option value="Mess/Food">Mess / Food</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Security">Security</option>
+                    </select>
+                    <select id="warden-filter-block" onchange="renderComplaints()"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+                        <option value="All">All Hostel Blocks</option>
+                        <option value="Block A">Block A</option>
+                        <option value="Block B">Block B</option>
+                        <option value="Block C">Block C</option>
+                        <option value="Block D">Block D</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Warden Complaints Management Grid -->
+            <div id="warden-complaints-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+            <p>© 2026 HostelCare Management System. Built for Campus Residential Operations.</p>
+            <p class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                LocalStorage Persistence Active
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- DELETE CONFIRMATION MODAL (No confirm())   -->
+    <!-- ========================================== -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 transform transition-all">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <div class="p-2.5 bg-rose-50 rounded-xl">
+                    <i data-lucide="trash-2" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Delete Complaint Ticket?</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-6">
+                Are you sure you want to permanently remove ticket <span id="delete-modal-id" class="font-bold text-slate-900"></span>? This action cannot be undone.
+            </p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeDeleteModal()" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                    Cancel
+                </button>
+                <button id="confirm-delete-btn" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-sm transition-colors">
+                    Yes, Delete Ticket
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW SOURCE CODE MODAL                     -->
+    <!-- ========================================== -->
+    <div id="source-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 text-slate-100 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-700 overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="file-code-2" class="w-5 h-5 text-indigo-400"></i>
+                    <h3 class="font-bold text-sm sm:text-base text-white">Complete Source Code (index.html)</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="copySourceCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-colors">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy Code</span>
+                    </button>
+                    <button onclick="closeSourceModal()" class="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 overflow-auto flex-grow text-xs font-mono leading-relaxed bg-slate-900">
+                <pre><code id="source-code-display" class="text-slate-300 whitespace-pre-wrap break-words"></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFICATION CONTAINER               -->
+    <!-- ========================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+
+    <!-- ========================================== -->
+    <!-- APPLICATION JAVASCRIPT LOGIC               -->
+    <!-- ========================================== -->
+    <script>
+        // Storage Key for Persistence
+        const STORAGE_KEY = 'hostelcare_complaints_v1';
+
+        // Default Realistic Hostel Complaints
+        const INITIAL_COMPLAINTS = [
+            {
+                id: 'HC-1041',
+                studentName: 'Rohan Verma',
+                rollNumber: '22EE1089',
+                hostelBlock: 'Block A',
+                roomNumber: '312',
+                category: 'Wi-Fi/Internet',
+                priority: 'High',
+                description: 'Router on the 3rd floor corridor is blinking red; zero internet connectivity in Rooms 310-316 since last night.',
+                status: 'In Progress',
+                assignedStaff: 'Suresh (IT Network Tech)',
+                createdAt: '2026-12-06 09:15 AM'
+            },
+            {
+                id: 'HC-1040',
+                studentName: 'Ananya Nair',
+                rollNumber: '23CS2014',
+                hostelBlock: 'Block C',
+                roomNumber: '204',
+                category: 'Plumbing',
+                priority: 'Urgent',
+                description: 'Washbasin pipe is leaking heavily onto the bathroom floor, causing water logging near the entrance.',
+                status: 'Pending',
+                assignedStaff: 'Unassigned',
+                createdAt: '2026-12-06 11:30 AM'
+            },
+            {
+                id: 'HC-1039',
+                studentName: 'Karthik Reddy',
+                rollNumber: '21ME1055',
+                hostelBlock: 'Block B',
+                roomNumber: 'Mess Hall 1',
+                category: 'Mess/Food',
+                priority: 'Medium',
+                description: 'Water dispenser RO filter indicator is red and water tastes metallic during lunch hours.',
+                status: 'Resolved',
+                assignedStaff: 'Ramesh (Mess Supervisor)',
+                createdAt: '2026-12-05 02:10 PM'
+            },
+            {
+                id: 'HC-1038',
+                studentName: 'Meera Krishnan',
+                rollNumber: '24BT1009',
+                hostelBlock: 'Block D',
+                roomNumber: '108',
+                category: 'Electrical',
+                priority: 'High',
+                description: 'Study table power socket sparked when plugging in laptop charger and tripped the room MCB.',
+                status: 'Pending',
+                assignedStaff: 'Unassigned',
+                createdAt: '2026-12-06 01:45 PM'
+            },
+            {
+                id: 'HC-1037',
+                studentName: 'Siddharth Joshi',
+                rollNumber: '22CV1120',
+                hostelBlock: 'Block A',
+                roomNumber: '115',
+                category: 'Furniture',
+                priority: 'Low',
+                description: 'Wardrobe door hinge is loose and does not close properly.',
+                status: 'Resolved',
+                assignedStaff: 'Manoj (Carpenter)',
+                createdAt: '2026-12-04 05:20 PM'
+            }
+        ];
+
+        // Available Staff Members for Warden Assignment
+        const STAFF_LIST = [
+            'Unassigned',
+            'Rajesh (Electrician)',
+            'Vikram (Plumber)',
+            'Suresh (IT Network Tech)',
+            'Ramesh (Mess Supervisor)',
+            'Manoj (Carpenter)',
+            'Sunita (Housekeeping Lead)',
+            'Security Desk'
+        ];
+
+        // State Variables
+        let complaints = [];
+        let currentRole = 'student';
+        let ticketToDelete = null;
+
+        // Initialize App on Window Load
+        window.onload = function () {
+            loadComplaints();
+            renderComplaints();
+            lucide.createIcons();
+        };
+
+        // Load from LocalStorage or Seed Initial Data
+        function loadComplaints() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    complaints = JSON.parse(stored);
+                } else {
+                    complaints = [...INITIAL_COMPLAINTS];
+                    saveComplaints();
+                }
+            } catch (e) {
+                console.error('Error reading localStorage:', e);
+                complaints = [...INITIAL_COMPLAINTS];
+            }
+        }
+
+        // Save to LocalStorage
+        function saveComplaints() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(complaints));
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+            }
+        }
+
+        // Reset Demo Data
+        function resetDemoData() {
+            complaints = [...INITIAL_COMPLAINTS];
+            saveComplaints();
+            renderComplaints();
+            showToast('Demo data restored to default sample tickets.', 'info');
+        }
+
+        // Switch Between Student and Warden Portals
+        function switchRole(role) {
+            currentRole = role;
+            const studentView = document.getElementById('view-student');
+            const wardenView = document.getElementById('view-warden');
+            const btnStudent = document.getElementById('btn-role-student');
+            const btnWarden = document.getElementById('btn-role-warden');
+
+            if (role === 'student') {
+                studentView.classList.remove('hidden');
+                wardenView.classList.add('hidden');
+
+                btnStudent.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-indigo-600 shadow-sm';
+                btnWarden.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900';
+            } else {
+                studentView.classList.add('hidden');
+                wardenView.classList.remove('hidden');
+
+                btnWarden.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-indigo-600 shadow-sm';
+                btnStudent.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900';
+            }
+
+            renderComplaints();
+        }
+
+        // Handle New Complaint Form Submission
+        function handleComplaintSubmit(event) {
+            event.preventDefault();
+
+            const studentName = document.getElementById('studentName').value.trim();
+            const rollNumber = document.getElementById('rollNumber').value.trim().toUpperCase();
+            const hostelBlock = document.getElementById('hostelBlock').value;
+            const roomNumber = document.getElementById('roomNumber').value.trim();
+            const category = document.getElementById('category').value;
+            const priority = document.getElementById('priority').value;
+            const description = document.getElementById('description').value.trim();
+
+            if (!studentName || !rollNumber || !roomNumber || !description) {
+                showToast('Please fill out all required fields.', 'error');
+                return;
+            }
+
+            // Generate Unique Ticket ID
+            const randomNum = Math.floor(1042 + Math.random() * 8900);
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('en-CA') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const newTicket = {
+                id: `HC-${randomNum}`,
+                studentName,
+                rollNumber,
+                hostelBlock,
+                roomNumber,
+                category,
+                priority,
+                description,
+                status: 'Pending',
+                assignedStaff: 'Unassigned',
+                createdAt: formattedDate
+            };
+
+            complaints.unshift(newTicket);
+            saveComplaints();
+            renderComplaints();
+
+            // Reset Form
+            document.getElementById('complaint-form').reset();
+            showToast(`Complaint ${newTicket.id} submitted successfully!`, 'success');
+        }
+
+        // Warden Action: Update Ticket Status
+        function updateTicketStatus(id, newStatus) {
+            const index = complaints.findIndex(c => c.id === id);
+            if (index !== -1) {
+                complaints[index].status = newStatus;
+                saveComplaints();
+                renderComplaints();
+                showToast(`Ticket ${id} marked as "${newStatus}".`, 'success');
+            }
+        }
+
+        // Warden Action: Assign Staff Member
+        function assignStaffMember(id, staffName) {
+            const index = complaints.findIndex(c => c.id === id);
+            if (index !== -1) {
+                complaints[index].assignedStaff = staffName;
+                // Automatically move from Pending to In Progress if staff is assigned
+                if (staffName !== 'Unassigned' && complaints[index].status === 'Pending') {
+                    complaints[index].status = 'In Progress';
+                }
+                saveComplaints();
+                renderComplaints();
+                showToast(`Assigned ${staffName} to ${id}.`, 'info');
+            }
+        }
+
+        // Delete Modal Controls
+        function promptDeleteTicket(id) {
+            ticketToDelete = id;
+            document.getElementById('delete-modal-id').textContent = id;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('confirm-delete-btn').onclick = function () {
+                if (ticketToDelete) {
+                    complaints = complaints.filter(c => c.id !== ticketToDelete);
+                    saveComplaints();
+                    renderComplaints();
+                    showToast(`Ticket ${ticketToDelete} deleted.`, 'error');
+                    closeDeleteModal();
+                }
+            };
+        }
+
+        function closeDeleteModal() {
+            ticketToDelete = null;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Helper: Badge Styles for Status
+        function getStatusBadge(status) {
+            switch (status) {
+                case 'Pending':
+                    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Pending
+                            </span>`;
+                case 'In Progress':
+                    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>In Progress
+                            </span>`;
+                case 'Resolved':
+                    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Resolved
+                            </span>`;
+                default:
+                    return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${status}</span>`;
+            }
+        }
+
+        // Helper: Badge Styles for Priority
+        function getPriorityBadge(priority) {
+            switch (priority) {
+                case 'Urgent':
+                    return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-200">URGENT</span>`;
+                case 'High':
+                    return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-orange-100 text-orange-700 border border-orange-200">HIGH</span>`;
+                case 'Medium':
+                    return `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">MEDIUM</span>`;
+                default:
+                    return `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">LOW</span>`;
+            }
+        }
+
+        // Helper: Category Icon
+        function getCategoryIcon(category) {
+            const map = {
+                'Electrical': 'zap',
+                'Plumbing': 'droplets',
+                'Wi-Fi/Internet': 'wifi',
+                'Mess/Food': 'utensils',
+                'Housekeeping': 'sparkles',
+                'Furniture': 'armchair',
+                'Security': 'shield-alert'
+            };
+            return map[category] || 'wrench';
+        }
+
+        // Escape HTML to prevent XSS
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Main Render Function for Both Views
+        function renderComplaints() {
+            updateAnalytics();
+
+            if (currentRole === 'student') {
+                renderStudentList();
+            } else {
+                renderWardenList();
+            }
+
+            lucide.createIcons();
+        }
+
+        // Update Warden KPI Analytics
+        function updateAnalytics() {
+            const total = complaints.length;
+            const pending = complaints.filter(c => c.status === 'Pending').length;
+            const progress = complaints.filter(c => c.status === 'In Progress').length;
+            const resolved = complaints.filter(c => c.status === 'Resolved').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-progress').textContent = progress;
+            document.getElementById('stat-resolved').textContent = resolved;
+        }
+
+        // Render Student View List
+        function renderStudentList() {
+            const search = document.getElementById('student-search').value.toLowerCase();
+            const statusFilter = document.getElementById('student-filter-status').value;
+            const categoryFilter = document.getElementById('student-filter-category').value;
+
+            const filtered = complaints.filter(c => {
+                const matchesSearch =
+                    c.id.toLowerCase().includes(search) ||
+                    c.studentName.toLowerCase().includes(search) ||
+                    c.roomNumber.toLowerCase().includes(search) ||
+                    c.description.toLowerCase().includes(search) ||
+                    c.hostelBlock.toLowerCase().includes(search);
+                const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
+                const matchesCategory = categoryFilter === 'All' || c.category === categoryFilter;
+                return matchesSearch && matchesStatus && matchesCategory;
+            });
+
+            document.getElementById('student-ticket-count').textContent = `${filtered.length} Ticket${filtered.length === 1 ? '' : 's'}`;
+            const container = document.getElementById('student-complaints-list');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="inbox" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900">No complaints found</h3>
+                        <p class="text-xs text-slate-500 mt-1">Try adjusting your filters or submit a new complaint on the left.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(c => `
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-indigo-200 transition-all">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-xl bg-slate-100 text-slate-700">
+                                <i data-lucide="${getCategoryIcon(c.category)}" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-indigo-600">${escapeHTML(c.id)}</span>
+                                    <span class="text-slate-300">•</span>
+                                    <span class="text-xs font-semibold text-slate-700">${escapeHTML(c.category)}</span>
+                                    ${getPriorityBadge(c.priority)}
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    <span class="font-medium text-slate-700">${escapeHTML(c.hostelBlock)}</span> • Room <span class="font-medium text-slate-700">${escapeHTML(c.roomNumber)}</span>
+                                </p>
+                            </div>
+                        </div>
+                        ${getStatusBadge(c.status)}
+                    </div>
+
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        ${escapeHTML(c.description)}
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span>${escapeHTML(c.studentName)} (${escapeHTML(c.rollNumber)})</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="inline-flex items-center gap-1 text-slate-600 font-medium">
+                                <i data-lucide="hard-hat" class="w-3.5 h-3.5 text-indigo-500"></i>
+                                ${escapeHTML(c.assignedStaff)}
+                            </span>
+                            <span>${escapeHTML(c.createdAt)}</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Render Warden Admin View Grid
+        function renderWardenList() {
+            const search = document.getElementById('warden-search').value.toLowerCase();
+            const statusFilter = document.getElementById('warden-filter-status').value;
+            const categoryFilter = document.getElementById('warden-filter-category').value;
+            const blockFilter = document.getElementById('warden-filter-block').value;
+
+            const filtered = complaints.filter(c => {
+                const matchesSearch =
+                    c.id.toLowerCase().includes(search) ||
+                    c.studentName.toLowerCase().includes(search) ||
+                    c.rollNumber.toLowerCase().includes(search) ||
+                    c.roomNumber.toLowerCase().includes(search) ||
+                    c.description.toLowerCase().includes(search);
+                const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
+                const matchesCategory = categoryFilter === 'All' || c.category === categoryFilter;
+                const matchesBlock = blockFilter === 'All' || c.hostelBlock === blockFilter;
+                return matchesSearch && matchesStatus && matchesCategory && matchesBlock;
+            });
+
+            const container = document.getElementById('warden-complaints-list');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="search-x" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">No matching tickets</h3>
+                        <p class="text-xs text-slate-500 mt-1">Clear your search or filter selections to see all complaints.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(c => {
+                const staffOptions = STAFF_LIST.map(staff =>
+                    `<option value="${escapeHTML(staff)}" ${c.assignedStaff === staff ? 'selected' : ''}>${escapeHTML(staff)}</option>`
+                ).join('');
+
+                return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <!-- Top Row -->
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">${escapeHTML(c.id)}</span>
+                                    <span class="text-xs font-bold text-slate-800">${escapeHTML(c.category)}</span>
+                                    ${getPriorityBadge(c.priority)}
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1.5">
+                                    <strong class="text-slate-800">${escapeHTML(c.hostelBlock)}</strong> • Room <strong class="text-slate-800">${escapeHTML(c.roomNumber)}</strong> • ${escapeHTML(c.createdAt)}
+                                </p>
+                            </div>
+                            ${getStatusBadge(c.status)}
+                        </div>
+
+                        <!-- Description -->
+                        <p class="text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3">
+                            ${escapeHTML(c.description)}
+                        </p>
+
+                        <!-- Student Info -->
+                        <div class="text-xs text-slate-600 mb-4 flex items-center gap-1.5">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span>Reported by: <strong>${escapeHTML(c.studentName)}</strong> (${escapeHTML(c.rollNumber)})</span>
+                        </div>
+                    </div>
+
+                    <!-- Admin Controls Footer -->
+                    <div class="pt-3.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                        <!-- Status Dropdown -->
+                        <div class="sm:col-span-5">
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Update Status</label>
+                            <select onchange="updateTicketStatus('${c.id}', this.value)"
+                                class="w-full px-2.5 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Pending" ${c.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                <option value="In Progress" ${c.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="Resolved" ${c.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+                            </select>
+                        </div>
+
+                        <!-- Assign Staff Dropdown -->
+                        <div class="sm:col-span-5">
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Assign Technician</label>
+                            <select onchange="assignStaffMember('${c.id}', this.value)"
+                                class="w-full px-2.5 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                ${staffOptions}
+                            </select>
+                        </div>
+
+                        <!-- Delete Button -->
+                        <div class="sm:col-span-2 flex justify-end sm:pt-4">
+                            <button onclick="promptDeleteTicket('${c.id}')" title="Delete Ticket"
+                                class="w-full sm:w-auto p-2 text-rose-600 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 rounded-lg transition-colors flex items-center justify-center">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: 'bg-slate-900 text-white border-emerald-500',
+                error: 'bg-slate-900 text-white border-rose-500',
+                info: 'bg-slate-900 text-white border-indigo-500'
+            };
+
+            const icons = {
+                success: 'check-circle',
+                error: 'alert-circle',
+                info: 'info'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border-l-4 ${styles[type] || styles.info} text-xs font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0 text-indigo-400"></i>
+                <span class="flex-grow">${escapeHTML(message)}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Source Code Modal Controls
+        function openSourceModal() {
+            const modal = document.getElementById('source-modal');
+            const codeDisplay = document.getElementById('source-code-display');
+            codeDisplay.textContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeSourceModal() {
+            const modal = document.getElementById('source-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copySourceCode() {
+            const codeText = document.getElementById('source-code-display').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Full HTML source code copied to clipboard!', 'success');
+            } catch (err) {
+                showToast('Unable to copy automatically. Please select and copy manually.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>
